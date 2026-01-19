@@ -18,4 +18,4 @@ jobs:
           cache: maven
 
       - name: Build and test
-        run: ./mvnw verify
+        run: mvn verify
