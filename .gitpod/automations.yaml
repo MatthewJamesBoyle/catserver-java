@@ -1,0 +1,52 @@
+tasks:
+    build:
+        name: Build Application
+        description: Compile and package the application
+        command: |
+            cd /workspaces/workspaces
+            mvn clean package -DskipTests
+        triggeredBy:
+            - manual
+
+    test:
+        name: Run Tests
+        description: Execute all unit tests
+        command: |
+            cd /workspaces/workspaces
+            mvn test
+        triggeredBy:
+            - manual
+
+    clean:
+        name: Clean Build
+        description: Remove all build artifacts
+        command: |
+            cd /workspaces/workspaces
+            mvn clean
+        triggeredBy:
+            - manual
+
+    verify:
+        name: Verify Build
+        description: Run full build verification including tests
+        command: |
+            cd /workspaces/workspaces
+            mvn clean verify
+        triggeredBy:
+            - manual
+
+services:
+    catserver:
+        name: Cat Server
+        description: Spring Boot application serving cat facts and images
+        commands:
+            start: |
+                cd /workspaces/workspaces
+                gitpod env port open 8080 --name "Cat Server"
+                mvn clean package -DskipTests -q
+                java -jar target/catserver-1.0.0.jar
+            ready: |
+                curl -sf http://localhost:8080/ > /dev/null 2>&1
+        triggeredBy:
+            - postDevcontainerStart
+

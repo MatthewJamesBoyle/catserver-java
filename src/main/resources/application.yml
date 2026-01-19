@@ -1,0 +1,8 @@
+server:
+  port: 8080
+
+catserver:
+  fact:
+    url: https://catfact.ninja/fact
+  image:
+    url: https://api.thecatapi.com/v1/images/search
